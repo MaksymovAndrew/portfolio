@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-11
+
+### Changed
+
+- Next.js 16.5.0 and newer development and build tools, with no known advisory left in the dependency tree.
+- The contributor docs are split by subject: `AGENTS.md` keeps the rules, the process moved to `CONTRIBUTING.md`, and the content model, the app, the browser tests and the deployment each have a README next to their code.
+
 ## [1.1.3] - 2026-11-25
 
 ### Changed

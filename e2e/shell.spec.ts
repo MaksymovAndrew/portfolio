@@ -16,7 +16,7 @@ import {
     VIEWPORT_HEIGHT,
     WIDTHS,
 } from "./support/site";
-import { expect, test } from "./support/test";
+import { expect, settle, test } from "./support/test";
 
 // from this width the left column replaces the top bar
 const TWO_COLUMNS = 1024;
@@ -83,6 +83,8 @@ test("should keep the left column in view while the page scrolls", async ({
 }) => {
     await page.setViewportSize(DESKTOP);
     await page.goto(localePath(DEFAULT_LOCALE));
+    // the filler goes into the server-rendered tree, so hydration must be over first
+    await settle(page);
     // a page longer than any window, whatever the content holds
     await page.getByRole("main").evaluate((main, height) => {
         const filler = document.createElement("div");
