@@ -1,10 +1,6 @@
 @use "styles/abstracts" as *;
 
-$scrollbar-thumb: color-mix(
-    in srgb,
-    var(--muted) var(--t-scrollbar),
-    transparent
-);
+$scrollbar-thumb: tint(muted, scrollbar);
 
 *,
 *::before,
@@ -90,7 +86,7 @@ html:has(dialog[open]) {
 
     // only a classic scrollbar leaves a gutter; a touch screen keeps its overscroll untinted
     @media (pointer: fine) {
-        background: color-mix(in srgb, var(--scrim) var(--t-scrim), var(--bg));
+        background: tint(scrim, scrim, var(--bg));
 
         body {
             background: var(--bg);
@@ -114,11 +110,7 @@ svg {
 
 // selected text in the accent of the theme
 ::selection {
-    background: color-mix(
-        in srgb,
-        var(--accent) var(--t-selection),
-        transparent
-    );
+    background: tint(accent, selection);
     color: var(--text);
 }
 

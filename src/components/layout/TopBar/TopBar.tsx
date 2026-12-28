@@ -1,11 +1,10 @@
 import type { Content } from "types/content";
 
 import { CvLink } from "components/controls/CvLink";
-import { LocaleSwitcher } from "components/controls/LocaleSwitcher";
 import { MenuSheet } from "components/controls/MenuSheet";
-import { ThemeToggle } from "components/controls/ThemeToggle";
+import { PageSettings } from "components/controls/PageSettings";
 import { StatusLine } from "components/decor/StatusLine";
-import { localeLinks, localePath } from "i18n/paths";
+import { localePath } from "i18n/paths";
 
 import { cx } from "utils/cx";
 import { buildNavItems } from "utils/navItems";
@@ -37,16 +36,7 @@ export const TopBar = ({ content, variant = "page" }: TopBarProps) => {
                 </span>
             </a>
             <div className={styles["top-bar__controls"]}>
-                <LocaleSwitcher
-                    links={localeLinks(locale)}
-                    label={ui.languages}
-                    sections={navItems.map((item) => item.id)}
-                />
-                <span
-                    className={styles["top-bar__separator"]}
-                    aria-hidden="true"
-                />
-                <ThemeToggle label={ui.theme} />
+                <PageSettings content={content} navItems={navItems} />
                 {variant === "page" && (
                     <MenuSheet
                         items={navItems}

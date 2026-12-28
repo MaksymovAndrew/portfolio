@@ -1,10 +1,10 @@
 import { APP_VERSION } from "config/app";
-import { GLYPHS } from "constants/glyphs";
 import type { Content } from "types/content";
 
 import { MotionToggle } from "components/controls/MotionToggle";
 
 import { fillTemplate } from "utils/inline";
+import { joinParts } from "utils/joinParts";
 
 import styles from "./Footer.module.scss";
 
@@ -25,11 +25,7 @@ export const Footer = ({ content }: FooterProps) => {
                 </span>
                 <span className={styles.footer__meta}>
                     <MotionToggle labels={ui.motion} />
-                    <span>
-                        {[VERSION, ...site.footerStack].join(
-                            ` ${GLYPHS.separator} `,
-                        )}
-                    </span>
+                    <span>{joinParts([VERSION, ...site.footerStack])}</span>
                 </span>
             </div>
         </footer>

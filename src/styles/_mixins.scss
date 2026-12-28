@@ -1,3 +1,4 @@
+@use "styles/functions" as *;
 @use "styles/tokens" as *;
 
 // off screen, still read by assistive technology
@@ -24,18 +25,6 @@
     }
 }
 
-// the line between the languages and the theme switch; it goes when either of them is missing
-@mixin control-separator {
-    width: 1px;
-    height: 16px;
-    background: var(--line);
-
-    &:first-child,
-    :global(html:not(.js)) & {
-        display: none;
-    }
-}
-
 // a first-screen block rising in at its step: faint while it waits, no transform left once it has risen
 @mixin rise($step) {
     $delay-at-step: $delay-first + ($step - 1) * $delay-step;
@@ -54,12 +43,19 @@
     }
 }
 
-// touch screens keep a hover stuck after a tap; the keyboard gets the same state on focus
-@mixin hover {
+// touch screens keep a hover stuck after a tap, so it is only for a pointer that can hover
+@mixin pointer-hover {
     @media (hover: hover) {
         &:hover {
             @content;
         }
+    }
+}
+
+// the keyboard gets the same state on focus
+@mixin hover {
+    @include pointer-hover {
+        @content;
     }
 
     &:focus-visible {
@@ -98,8 +94,7 @@
     height: 7px;
     border-radius: 50%;
     background: var(--ok);
-    box-shadow: 0 0 8px
-        color-mix(in srgb, var(--ok) var(--t-dot-glow), transparent);
+    box-shadow: 0 0 8px tint(ok, dot-glow);
     animation: pulse $dur-pulse $ease-in-out infinite;
 
     @include when-paused {
@@ -216,11 +211,7 @@
 
     &:not(:disabled) {
         @include hover {
-            border-color: color-mix(
-                in srgb,
-                var(--accent) var(--t-card-line),
-                transparent
-            );
+            border-color: tint(accent, card-line);
             transform: $lift;
         }
     }

@@ -1,9 +1,7 @@
 import type { ReactNode, Ref } from "react";
 
-import { GLYPHS } from "constants/glyphs";
-
 import { Atmosphere } from "components/decor/Atmosphere";
-import { ArrowRight } from "components/icons/ArrowRight";
+import { Prompt } from "components/decor/Prompt";
 import { Close } from "components/icons/Close";
 
 import styles from "./SystemPage.module.scss";
@@ -51,14 +49,7 @@ export const SystemPage = ({
                     aria-hidden="true"
                 >
                     <div>
-                        <span className={styles["system-page__prompt"]}>
-                            <ArrowRight
-                                className={styles["system-page__mark"]}
-                            />{" "}
-                        </span>
-                        <span
-                            className={styles["system-page__home"]}
-                        >{`${GLYPHS.home} `}</span>
+                        <Prompt />
                         {command}
                     </div>
                     <div>

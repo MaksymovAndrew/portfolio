@@ -1,13 +1,12 @@
 "use client";
 
-import { GLYPHS } from "constants/glyphs";
 import type { Content } from "types/content";
 
 import { useInView } from "hooks/useInView";
 import { useMotionPaused } from "hooks/useMotionPaused";
 import { useTypewriter } from "hooks/useTypewriter";
 
-import { ArrowRight } from "components/icons/ArrowRight";
+import { Prompt } from "components/decor/Prompt";
 import { Check } from "components/icons/Check";
 
 import { cx } from "utils/cx";
@@ -31,12 +30,7 @@ export const Terminal = ({ commands }: TerminalProps) => {
     return (
         <div ref={element} className={styles.terminal} aria-hidden="true">
             <div className={styles.terminal__line}>
-                <span className={styles.terminal__prompt}>
-                    <ArrowRight className={styles.terminal__mark} />{" "}
-                </span>
-                <span
-                    className={styles.terminal__home}
-                >{`${GLYPHS.home} `}</span>
+                <Prompt />
                 {typed}
                 <span className={styles.terminal__caret} />
             </div>

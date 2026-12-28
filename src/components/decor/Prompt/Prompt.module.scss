@@ -1,0 +1,13 @@
+@use "styles/abstracts" as *;
+
+.prompt {
+    color: var(--accent);
+}
+
+.prompt__mark {
+    @include text-mark;
+}
+
+.prompt__home {
+    color: var(--faint);
+}

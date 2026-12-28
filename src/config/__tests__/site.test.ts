@@ -27,6 +27,7 @@ describe("resolveSiteUrl", () => {
     it.each([
         "https://example.com/site",
         "https://example.com/?a=1",
+        "https://example.com/#about",
         "example",
     ])("should reject %s, which is no origin", (value) => {
         expect(() => resolveSiteUrl({ NEXT_PUBLIC_SITE_URL: value })).toThrow(

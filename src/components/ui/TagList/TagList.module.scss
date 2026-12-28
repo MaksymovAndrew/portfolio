@@ -9,8 +9,7 @@
 
 .tag-list__item {
     padding: 4px 10px;
-    border: 1px solid
-        color-mix(in srgb, var(--accent) var(--t-tag-line), transparent);
+    border: 1px solid tint(accent, tag-line);
     border-radius: $radius-pill;
     background: var(--accent-soft);
     color: var(--accent);

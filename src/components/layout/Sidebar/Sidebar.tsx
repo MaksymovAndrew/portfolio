@@ -1,13 +1,11 @@
 import type { Content } from "types/content";
 
 import { CvLink } from "components/controls/CvLink";
-import { LocaleSwitcher } from "components/controls/LocaleSwitcher";
+import { PageSettings } from "components/controls/PageSettings";
 import { SectionNav } from "components/controls/SectionNav";
-import { ThemeToggle } from "components/controls/ThemeToggle";
 import { StatusLine } from "components/decor/StatusLine";
 import { Terminal } from "components/decor/Terminal";
 import { Identity } from "components/layout/Identity";
-import { localeLinks } from "i18n/paths";
 
 import { buildNavItems } from "utils/navItems";
 
@@ -18,23 +16,14 @@ export interface SidebarProps {
 }
 
 export const Sidebar = ({ content }: SidebarProps) => {
-    const { locale, hero, profile, terminal, ui } = content;
+    const { hero, profile, terminal, ui } = content;
     const navItems = buildNavItems(content);
 
     return (
         <header className={styles.sidebar}>
             <div className={styles.sidebar__controls}>
                 <div className={styles.sidebar__settings}>
-                    <LocaleSwitcher
-                        links={localeLinks(locale)}
-                        label={ui.languages}
-                        sections={navItems.map((item) => item.id)}
-                    />
-                    <span
-                        className={styles.sidebar__separator}
-                        aria-hidden="true"
-                    />
-                    <ThemeToggle label={ui.theme} />
+                    <PageSettings content={content} navItems={navItems} />
                 </div>
                 <CvLink cv={profile.cv} />
             </div>

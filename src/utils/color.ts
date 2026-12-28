@@ -21,10 +21,8 @@ export const toRgb = (hex: string): Rgb => {
     return [red, green, blue];
 };
 
-export const toHex = (rgb: Rgb): string =>
-    `#${rgb
-        .map((channel) =>
-            Math.round(channel).toString(HEX_RADIX).padStart(2, "0"),
-        )
-        .join("")
-        .toUpperCase()}`;
+// one channel, 0 to 255, as two digits
+export const toHexByte = (value: number): string =>
+    Math.round(value).toString(HEX_RADIX).padStart(2, "0").toUpperCase();
+
+export const toHex = (rgb: Rgb): string => `#${rgb.map(toHexByte).join("")}`;

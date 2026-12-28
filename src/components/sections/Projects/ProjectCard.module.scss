@@ -24,13 +24,8 @@
     }
 
     @include hover {
-        border-color: color-mix(
-            in srgb,
-            var(--accent) var(--t-card-line),
-            transparent
-        );
-        box-shadow: 0 24px 60px -24px
-            color-mix(in srgb, var(--accent) var(--t-card-shadow), transparent);
+        border-color: tint(accent, card-line);
+        box-shadow: 0 24px 60px -24px tint(accent, card-shadow);
         transform: translateY(-4px);
     }
 
@@ -46,7 +41,7 @@
     border-radius: inherit;
     background: radial-gradient(
         420px circle at var(--gx, 50%) var(--gy, 0%),
-        color-mix(in srgb, var(--accent) var(--t-glare), transparent),
+        tint(accent, glare),
         transparent 60%
     );
     opacity: 0;

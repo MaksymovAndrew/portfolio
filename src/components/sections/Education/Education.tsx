@@ -1,10 +1,10 @@
-import { GLYPHS } from "constants/glyphs";
 import type { Content } from "types/content";
 
 import { Section } from "components/sections/Section";
 import { Entry } from "components/ui/Entry";
 
 import { formatPeriod } from "utils/formatPeriod";
+import { joinParts } from "utils/joinParts";
 
 export interface EducationProps {
     content: Content;
@@ -26,7 +26,7 @@ export const Education = ({ content }: EducationProps) => {
                     }
                     organisation={entry.organisation}
                     meta={null}
-                    detail={`${entry.faculty} ${GLYPHS.separator} ${entry.degree}`}
+                    detail={joinParts([entry.faculty, entry.degree])}
                 />
             ))}
         </Section>

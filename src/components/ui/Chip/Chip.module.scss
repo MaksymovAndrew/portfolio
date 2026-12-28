@@ -16,7 +16,7 @@
 
 .chip--live {
     padding: 4px 10px;
-    border-color: color-mix(in srgb, var(--ok) var(--t-live-line), transparent);
+    border-color: tint(ok, live-line);
     background: none;
     color: var(--ok);
     font-size: 11.5px;

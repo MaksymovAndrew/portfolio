@@ -30,7 +30,7 @@
 .copy-button--done:hover,
 .copy-button--done:focus-visible {
     padding: 0 14px 0 11px;
-    border-color: color-mix(in srgb, var(--ok) var(--t-live-line), transparent);
+    border-color: tint(ok, live-line);
     background: none;
     color: var(--ok);
 

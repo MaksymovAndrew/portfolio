@@ -11,3 +11,6 @@ export const GLYPHS = {
     // the clock before the browser knows the time
     clock: "--:--",
 } as const;
+
+// the separator as it stands between two parts of a line
+export const SEPARATOR = ` ${GLYPHS.separator} `;

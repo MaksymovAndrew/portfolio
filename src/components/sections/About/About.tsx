@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-import { GLYPHS } from "constants/glyphs";
+import { SEPARATOR } from "constants/glyphs";
 import type { Content } from "types/content";
 
 import { Section } from "components/sections/Section";
@@ -30,7 +30,7 @@ export const About = ({ content }: AboutProps) => {
                 <p className={styles.about__languages}>
                     {profile.languages.map(({ name, level }, index) => (
                         <Fragment key={`${name} ${level}`}>
-                            {index === 0 ? null : ` ${GLYPHS.separator} `}
+                            {index === 0 ? null : SEPARATOR}
                             <span className={styles.about__language}>
                                 {`${name} ${level}`}
                             </span>

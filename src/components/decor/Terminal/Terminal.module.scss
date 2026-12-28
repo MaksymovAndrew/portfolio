@@ -13,16 +13,8 @@
     white-space: pre-wrap;
 }
 
-.terminal__prompt {
-    color: var(--accent);
-}
-
 .terminal__mark {
     @include text-mark;
-}
-
-.terminal__home {
-    color: var(--faint);
 }
 
 .terminal__output {

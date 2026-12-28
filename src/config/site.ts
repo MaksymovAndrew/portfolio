@@ -10,8 +10,7 @@ const ORIGIN_ONLY =
 
 const parseOrigin = (value: string): URL => {
     const url = URL.parse(value);
-    const isOrigin =
-        url !== null && url.pathname === "/" && !url.search && !url.hash;
+    const isOrigin = url?.pathname === "/" && !url.search && !url.hash;
 
     if (!isOrigin) {
         throw new Error(`${ORIGIN_ONLY} (got "${value}")`);

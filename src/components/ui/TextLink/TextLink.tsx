@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { ArrowUpRight } from "components/icons/ArrowUpRight";
+import { ExternalLink } from "components/ui/ExternalLink";
 
 import { cx } from "utils/cx";
 
@@ -14,7 +15,7 @@ export interface TextLinkProps {
     children: ReactNode;
 }
 
-// always leads off the site: a new tab, the arrow, and the hint read after the name
+// an external link drawn on its own, outside a text, with an arrow
 export const TextLink = ({
     href,
     externalHint,
@@ -22,10 +23,9 @@ export const TextLink = ({
     className,
     children,
 }: TextLinkProps) => (
-    <a
+    <ExternalLink
         href={href}
-        target="_blank"
-        rel="noreferrer"
+        hint={externalHint}
         className={cx(
             styles["text-link"],
             variant === "small" ? styles["text-link--small"] : null,
@@ -34,6 +34,5 @@ export const TextLink = ({
     >
         {children}
         <ArrowUpRight className={styles["text-link__arrow"]} />
-        <span className={styles["text-link__hint"]}>{` ${externalHint}`}</span>
-    </a>
+    </ExternalLink>
 );

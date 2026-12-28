@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { GLYPHS } from "constants/glyphs";
+import { SEPARATOR } from "constants/glyphs";
 
 import styles from "./Entry.module.scss";
 
@@ -30,7 +30,7 @@ export const Entry = ({
         </div>
         <p className={styles.entry__organisation}>
             <b>{organisation}</b>
-            {meta === null ? null : ` ${GLYPHS.separator} ${meta}`}
+            {meta === null ? null : `${SEPARATOR}${meta}`}
             {detail ? (
                 <>
                     <br />

@@ -16,7 +16,7 @@ The code that draws the page: what each part does and the rules it keeps. The co
 
 ## Theme
 
-- `theme/theme.ts` holds both palettes; `buildThemeCss` turns them into CSS variables in the root layout. Components use `var(--token)` and the SCSS tokens of `styles/abstracts` (`$font-*`, `$dur-*`, `$delay-*`, `$ease-*`, `$z-*`, `$radius-*`, the breakpoint mixins).
+- `theme/theme.ts` holds both palettes; `buildThemeCss` turns them into CSS variables in the root layout. Components use `var(--token)` and the SCSS tokens of `styles/abstracts` (`$font-*`, `$dur-*`, `$delay-*`, `$ease-*`, `$z-*`, `$radius-*`, the breakpoint mixins); a colour let through by one of the theme's shares is `tint(accent, row)`, never a `color-mix()` by hand.
 - The theme lives in `data-theme` on `<html>`: the inline pre-paint script sets it from storage, `themeStore` changes it later. A component shows a per-theme part through CSS (`:global(:root[data-theme="light"])`), never by reading the mode while rendering.
 - The theme switch grows the new theme in a circle from the button through `runThemeTransition`, and applies at once without view transitions or under reduced motion.
 
@@ -32,6 +32,7 @@ Components are server components by default. The client islands are the theme an
 
 - A control that works only through its island (theme, menu, copy, pause) is hidden without the `js` class and keeps its place but stays invisible until hydrated (`useHydrated`, the `waits-for-hydration` mixin), so it never shows a click that does nothing. A control around content that must show without JavaScript (a viewer thumbnail) stays visible and is `disabled` until hydrated instead.
 - An overlay is `Dialog` on the native `<dialog>`: `showModal()` brings Escape, the focus trap and the return of focus. The image viewer is a `ViewerRoot` with `ViewerTrigger` buttons inside it, so the section around them stays a server component and builds the viewer's labels with `toViewerLabels`; an image without a file in `public/` is drawn as a `Placeholder`.
+- A link off the site is an `ExternalLink`: a new tab, and a hint for screen readers after the name. `RichText`, `TextLink` and the contact links draw their own look on top of it.
 
 ## Motion
 
