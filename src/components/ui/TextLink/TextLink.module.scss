@@ -52,7 +52,3 @@
     color: var(--accent);
     translate: 0 1px;
 }
-
-.text-link__hint {
-    @include sr-only;
-}

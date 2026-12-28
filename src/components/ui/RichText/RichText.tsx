@@ -2,6 +2,8 @@ import { Fragment, type ReactNode } from "react";
 
 import type { Refs } from "types/content";
 
+import { ExternalLink } from "components/ui/ExternalLink";
+
 import type { InlineNode } from "utils/inline";
 import { parseInline } from "utils/inline";
 
@@ -31,17 +33,13 @@ const renderNode = (node: InlineNode, externalHint: string): ReactNode => {
     }
 
     return node.external ? (
-        <a
+        <ExternalLink
             href={node.href}
-            target="_blank"
-            rel="noreferrer"
+            hint={externalHint}
             className={styles["rich-text__link"]}
         >
             {node.value}
-            <span className={styles["rich-text__hint"]}>
-                {` ${externalHint}`}
-            </span>
-        </a>
+        </ExternalLink>
     ) : (
         <a href={node.href} className={styles["rich-text__link"]}>
             {node.value}

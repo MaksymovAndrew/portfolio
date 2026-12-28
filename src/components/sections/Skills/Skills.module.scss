@@ -27,8 +27,8 @@
         animation-direction: reverse;
     }
 
-    @media (hover: hover) {
-        &:hover .skills__track {
+    @include pointer-hover {
+        .skills__track {
             animation-play-state: paused;
         }
     }
@@ -73,13 +73,11 @@
         transition: color $dur-base;
     }
 
-    @media (hover: hover) {
-        &:hover {
-            color: var(--text);
+    @include pointer-hover {
+        color: var(--text);
 
-            &::before {
-                color: var(--accent);
-            }
+        &::before {
+            color: var(--accent);
         }
     }
 }

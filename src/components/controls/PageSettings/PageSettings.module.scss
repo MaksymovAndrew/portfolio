@@ -1,0 +1,13 @@
+@use "styles/abstracts" as *;
+
+// it goes when the languages or the theme switch beside it are missing
+.page-settings__separator {
+    width: 1px;
+    height: 16px;
+    background: var(--line);
+
+    &:first-child,
+    :global(html:not(.js)) & {
+        display: none;
+    }
+}

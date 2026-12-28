@@ -1,7 +1,6 @@
 // Lighthouse (mobile) on every language of the production build, held to lighthouse.config.mjs.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { chromium } from "@playwright/test";
 import { launch } from "chrome-launcher";
@@ -9,18 +8,13 @@ import lighthouse from "lighthouse";
 
 import { DEFAULT_LOCALE, LOCALES } from "../content/locales.ts";
 import config from "../lighthouse.config.mjs";
-import { answers, waitForServer } from "./lib/server.mjs";
-import { startServer } from "./serve.mjs";
+import { fromRoot, rootDir } from "./lib/paths.mjs";
+import { withServer } from "./lib/server.mjs";
 
-const rootDir = path.resolve(
-    path.dirname(fileURLToPath(import.meta.url)),
-    "..",
-);
-const reportDir = path.join(rootDir, "lighthouse-report");
+const reportDir = fromRoot("lighthouse-report");
 
 // not 3000: the development servers take it; not 3100: the browser tests do
 const PORT = 3101;
-const BASE_URL = `http://localhost:${PORT}`;
 const BYTES_PER_KB = 1024;
 const DECIMALS = 1000;
 
@@ -76,7 +70,7 @@ const CHECKS = [
     })),
 ];
 
-const checkSetup = async () => {
+const checkConfig = () => {
     const unknownBudgets = Object.keys(config.budgets).filter(
         (budget) => !Object.hasOwn(RESOURCE_TYPES, budget),
     );
@@ -95,13 +89,6 @@ const checkSetup = async () => {
     if (unlimited.length > 0) {
         throw new Error(
             `A per-page budget in lighthouse.config.mjs needs "other" for the remaining pages: ${unlimited.map(([budget]) => budget).join(", ")}.`,
-        );
-    }
-
-    // another server there would answer instead of this build
-    if (await answers(BASE_URL)) {
-        throw new Error(
-            `Port ${PORT} is taken: stop the server running there.`,
         );
     }
 };
@@ -142,8 +129,9 @@ const runLighthouse = async (url, port) => {
     return runs;
 };
 
-const auditLocale = async (locale, port) => {
-    const runs = await runLighthouse(`${BASE_URL}${pathFor(locale)}`, port);
+const auditLocale = async (baseUrl, locale, port) => {
+    const page = pathFor(locale);
+    const runs = await runLighthouse(`${baseUrl}${page}`, port);
     const byPerformance = runs.toSorted(
         (a, b) =>
             a.lhr.categories.performance.score -
@@ -154,8 +142,6 @@ const auditLocale = async (locale, port) => {
         path.join(reportDir, `${locale}.html`),
         byPerformance[Math.floor(runs.length / 2)].report,
     );
-
-    const page = pathFor(locale);
 
     return CHECKS.map((check) => {
         const value = median(runs.map(({ lhr }) => check.read(lhr)));
@@ -171,7 +157,7 @@ const auditLocale = async (locale, port) => {
     });
 };
 
-const auditAll = async () => {
+const auditAll = async (baseUrl) => {
     // Playwright starts its Chromium without the sandbox too: Ubuntu runners refuse it
     const chrome = await launch({
         chromePath: chromium.executablePath(),
@@ -182,7 +168,7 @@ const auditAll = async () => {
         const rows = [];
 
         for (const locale of LOCALES) {
-            rows.push(...(await auditLocale(locale, chrome.port)));
+            rows.push(...(await auditLocale(baseUrl, locale, chrome.port)));
         }
 
         return rows;
@@ -203,27 +189,19 @@ const annotate = (rows) => {
 };
 
 const main = async () => {
-    await checkSetup();
+    checkConfig();
+    mkdirSync(reportDir, { recursive: true });
 
-    const server = startServer({ port: PORT });
+    const rows = await withServer(PORT, auditAll);
 
-    try {
-        await waitForServer(BASE_URL);
-        mkdirSync(reportDir, { recursive: true });
+    console.table(rows);
+    console.log(`Reports: ${path.relative(rootDir, reportDir)}`);
 
-        const rows = await auditAll();
-
-        console.table(rows);
-        console.log(`Reports: ${path.relative(rootDir, reportDir)}`);
-
-        if (process.env.GITHUB_ACTIONS) {
-            annotate(rows);
-        }
-
-        return rows.some(({ result }) => result === "error") ? 1 : 0;
-    } finally {
-        server.kill();
+    if (process.env.GITHUB_ACTIONS) {
+        annotate(rows);
     }
+
+    return rows.some(({ result }) => result === "error") ? 1 : 0;
 };
 
 try {

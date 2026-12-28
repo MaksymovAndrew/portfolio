@@ -1,0 +1,4 @@
+// a theme colour let through by one of the theme's shares: tint(accent, row) mixes --accent by --t-row
+@function tint($color, $share, $under: transparent) {
+    @return color-mix(in srgb, var(--#{$color}) var(--t-#{$share}), $under);
+}

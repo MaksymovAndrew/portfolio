@@ -1,0 +1,5 @@
+@use "styles/abstracts" as *;
+
+.external-link__hint {
+    @include sr-only;
+}

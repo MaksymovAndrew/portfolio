@@ -1,4 +1,3 @@
-import { GLYPHS } from "constants/glyphs";
 import { IMAGE_SIZES } from "constants/images";
 import type { Content } from "types/content";
 
@@ -14,6 +13,7 @@ import {
 
 import { formatMonth } from "utils/formatPeriod";
 import { fillTemplate } from "utils/inline";
+import { joinParts } from "utils/joinParts";
 
 import styles from "./Certifications.module.scss";
 
@@ -21,22 +21,18 @@ export interface CertificationsProps {
     content: Content;
 }
 
-// the known parts in order, "Example Academy · May 2024"; an unknown one leaves no separator behind
-const joinKnown = (parts: readonly (string | null)[]): string =>
-    parts.filter((part) => part !== null).join(` ${GLYPHS.separator} `);
-
 export const Certifications = ({ content }: CertificationsProps) => {
     const { certifications, locale, ui } = content;
     const { items, credentialLabel, verifyLabel } = certifications;
 
     const metaOf = ({ issuer, date }: (typeof items)[number]) =>
-        joinKnown([issuer, date === null ? null : formatMonth(date, locale)]);
+        joinParts([issuer, date === null ? null : formatMonth(date, locale)]);
 
     const viewerItems: readonly ViewerItem[] = items.map((item) => ({
         kind: "certificate",
         name: item.name,
         title: item.title,
-        meta: joinKnown([
+        meta: joinParts([
             metaOf(item),
             item.credentialId === null
                 ? null

@@ -5,11 +5,11 @@ import { networkInterfaces } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const scriptFile = fileURLToPath(import.meta.url);
-const rootDir = path.resolve(path.dirname(scriptFile), "..");
-const buildDir = path.join(rootDir, ".next");
+import { fromRoot } from "./lib/paths.mjs";
+
+const buildDir = fromRoot(".next");
 const standaloneDir = path.join(buildDir, "standalone");
-const publicDir = path.join(rootDir, "public");
+const publicDir = fromRoot("public");
 
 const SERVER_FILE = "server.js";
 const DEFAULT_PORT = 3000;
@@ -66,7 +66,7 @@ const lanUrls = (port) =>
         )
         .map((address) => `http://${address.address}:${port}`);
 
-if (process.argv[1] === scriptFile) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
     try {
         const port = process.env.PORT ?? DEFAULT_PORT;
         const host = process.env.SERVE_HOST ?? DEFAULT_HOST;

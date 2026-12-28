@@ -3,13 +3,11 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const rootDir = path.resolve(
-    path.dirname(fileURLToPath(import.meta.url)),
-    "..",
-);
-const outDir = path.join(rootDir, "theme", "fonts", "web");
+import { fail } from "./lib/fail.mjs";
+import { fromRoot, rootDir } from "./lib/paths.mjs";
+
+const outDir = fromRoot("theme", "fonts", "web");
 const python =
     process.env.PYTHON ?? (process.platform === "win32" ? "py" : "python3");
 
@@ -36,11 +34,6 @@ const FONTS = [
         weights: "400:500",
     },
 ];
-
-const fail = (message) => {
-    console.error(message);
-    process.exit(1);
-};
 
 const run = (args) => {
     // a fixed timestamp keeps a rebuild of unchanged fonts byte for byte the same

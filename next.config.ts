@@ -63,6 +63,10 @@ const nextConfig: NextConfig = {
     // without it a lockfile upstream makes Next guess the root and trace the wrong tree
     turbopack: { root: rootDir },
     outputFileTracingRoot: rootDir,
+    // a build on Windows misses the libraries beside sharp's binary and would serve every image unoptimized
+    outputFileTracingIncludes: {
+        "/*": ["node_modules/@img/sharp-win32-*/lib/*.dll"],
+    },
     // an address outside every language gets the site's own 404 page, not the framework's
     experimental: { globalNotFound: true },
     env: { APP_VERSION: appVersion },

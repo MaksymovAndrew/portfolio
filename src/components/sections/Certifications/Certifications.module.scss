@@ -1,6 +1,6 @@
 @use "styles/abstracts" as *;
 
-$row-tint: color-mix(in srgb, var(--accent) var(--t-row), transparent);
+$row-tint: tint(accent, row);
 
 .certifications {
     list-style: none;
@@ -19,10 +19,8 @@ $row-tint: color-mix(in srgb, var(--accent) var(--t-row), transparent);
 
     @include divided-rows;
 
-    @media (hover: hover) {
-        &:hover {
-            background: $row-tint;
-        }
+    @include pointer-hover {
+        background: $row-tint;
     }
 
     &:has(:focus-visible) {

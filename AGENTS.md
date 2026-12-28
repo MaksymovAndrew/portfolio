@@ -42,7 +42,7 @@ Next.js 16 (App Router, static generation per language, standalone output), Reac
 | Constants (storage keys, motion, ...) | `src/constants/`                                                                                          |
 | Content types                         | `src/types/content.ts`; the folding, validation and routing in `src/i18n/`                                |
 | Head tags                             | `src/utils/metadata` only                                                                                 |
-| Styles                                | a co-located `.module.scss` starting with `@use "styles/abstracts" as *;`; tokens and mixins in `styles/` |
+| Styles                                | a co-located `.module.scss` opening with `@use "styles/abstracts" as *;`; tokens and helpers in `styles/` |
 
 Imports use the bare aliases of `tsconfig.json` (`components/`, `utils/`, `content/`, ...), never `../`. A component is markup: logic goes to a hook or a util, each with its own test. A component is a server component unless it is a client island ([src/README.md](src/README.md#components)).
 

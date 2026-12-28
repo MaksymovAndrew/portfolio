@@ -1,23 +1,17 @@
 // Draws the README screenshots: the first screen of the default language in both themes, from the last production build.
 import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { chromium } from "@playwright/test";
 
 import { STORAGE_KEYS } from "../src/constants/storage.ts";
-import { isUp, waitForServer } from "./lib/server.mjs";
-import { startServer } from "./serve.mjs";
+import { fromRoot, rootDir } from "./lib/paths.mjs";
+import { withServer } from "./lib/server.mjs";
 
-const rootDir = path.resolve(
-    path.dirname(fileURLToPath(import.meta.url)),
-    "..",
-);
-const outDir = path.join(rootDir, "docs", "screenshots");
+const outDir = fromRoot("docs", "screenshots");
 
 // not 3000, 3100 or 3101: the development servers, the browser tests and Lighthouse take them
 const PORT = 3102;
-const BASE_URL = `http://localhost:${PORT}`;
 const VIEWPORT = { width: 1440, height: 900 };
 // the first screen down to the skills, before the first section begins
 const FRAME = { x: 0, y: 0, width: VIEWPORT.width, height: 515 };
@@ -29,7 +23,7 @@ const storeChoices = ([themeKey, theme, motionKey]) => {
     localStorage.setItem(motionKey, "off");
 };
 
-const shoot = async (browser, theme) => {
+const shoot = async (browser, baseUrl, theme) => {
     const context = await browser.newContext({ viewport: VIEWPORT });
 
     try {
@@ -41,7 +35,7 @@ const shoot = async (browser, theme) => {
 
         const page = await context.newPage();
 
-        await page.goto(BASE_URL);
+        await page.goto(baseUrl);
         await page.waitForLoadState("networkidle");
         // runs in the page, where the document is the window's
         await page.evaluate(async () => {
@@ -69,37 +63,22 @@ const shoot = async (browser, theme) => {
     }
 };
 
-const main = async () => {
-    if (await isUp(`${BASE_URL}/health`)) {
-        throw new Error(
-            `Port ${PORT} is taken: stop the server running there.`,
-        );
-    }
-
-    const server = startServer({ port: PORT });
+const shootAll = async (baseUrl) => {
+    const browser = await chromium.launch();
 
     try {
-        await waitForServer(BASE_URL);
-        mkdirSync(outDir, { recursive: true });
-
-        const browser = await chromium.launch();
-
-        try {
-            for (const theme of THEMES) {
-                await shoot(browser, theme);
-            }
-        } finally {
-            await browser.close();
+        for (const theme of THEMES) {
+            await shoot(browser, baseUrl, theme);
         }
-
-        console.log(`Screenshots: ${path.relative(rootDir, outDir)}`);
     } finally {
-        server.kill();
+        await browser.close();
     }
 };
 
 try {
-    await main();
+    mkdirSync(outDir, { recursive: true });
+    await withServer(PORT, shootAll);
+    console.log(`Screenshots: ${path.relative(rootDir, outDir)}`);
 } catch (error) {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

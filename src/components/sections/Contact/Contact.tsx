@@ -3,6 +3,7 @@ import type { Content, SectionId } from "types/content";
 import { CopyButton } from "components/controls/CopyButton";
 import { CvLink } from "components/controls/CvLink";
 import { Section } from "components/sections/Section";
+import { ExternalLink } from "components/ui/ExternalLink";
 
 import styles from "./Contact.module.scss";
 
@@ -54,18 +55,14 @@ export const Contact = ({ content }: ContactProps) => {
             </div>
             <div className={styles.contact__socials}>
                 {profile.links.map((link) => (
-                    <a
+                    <ExternalLink
                         key={link.id}
-                        className={styles.contact__social}
                         href={link.href}
-                        target="_blank"
-                        rel="noreferrer"
+                        hint={ui.external}
+                        className={styles.contact__social}
                     >
                         {link.label}
-                        <span
-                            className={styles.contact__hint}
-                        >{` ${ui.external}`}</span>
-                    </a>
+                    </ExternalLink>
                 ))}
                 <CvLink cv={profile.cv} variant="social" />
             </div>

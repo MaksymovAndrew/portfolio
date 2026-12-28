@@ -1,8 +1,10 @@
 "use client";
 
-import { GLYPHS } from "constants/glyphs";
+import { GLYPHS, SEPARATOR } from "constants/glyphs";
 
 import { useClock } from "hooks/useClock";
+
+import { joinParts } from "utils/joinParts";
 
 import styles from "./StatusLine.module.scss";
 
@@ -11,8 +13,6 @@ export interface StatusLineProps {
     city: string;
     timeZone: string;
 }
-
-const SEPARATOR = ` ${GLYPHS.separator} `;
 
 // the local time arrives after hydration; until then, and without JavaScript, a placeholder holds its place
 export const StatusLine = ({
@@ -26,7 +26,7 @@ export const StatusLine = ({
         <p className={styles["status-line"]}>
             <span className={styles["status-line__dot"]} />
             <span>
-                {`${availability}${SEPARATOR}${city}${SEPARATOR}`}
+                {`${joinParts([availability, city])}${SEPARATOR}`}
                 <span>{time ?? GLYPHS.clock}</span>
             </span>
         </p>

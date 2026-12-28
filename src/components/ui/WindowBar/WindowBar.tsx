@@ -6,7 +6,6 @@ import styles from "./WindowBar.module.scss";
 
 export interface WindowBarProps {
     title: string;
-    titleId?: string;
     variant?: "regular" | "compact";
     children?: ReactNode;
 }
@@ -14,7 +13,6 @@ export interface WindowBarProps {
 // children sit on the right; the compact variant leaves room for a button there
 export const WindowBar = ({
     title,
-    titleId,
     variant = "regular",
     children,
 }: WindowBarProps) => (
@@ -29,9 +27,7 @@ export const WindowBar = ({
             <span className={styles["window-bar__dot"]} />
             <span className={styles["window-bar__dot"]} />
         </span>
-        <span id={titleId} className={styles["window-bar__title"]}>
-            {title}
-        </span>
+        <span className={styles["window-bar__title"]}>{title}</span>
         {children}
     </div>
 );

@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-12-28
+
+### Changed
+
+- Next.js 16.5.3 with the December security fixes, and newer development and build tools.
+
+### Fixed
+
+- A production build made on Windows serves its images optimized.
+
 ## [1.1.4] - 2026-12-11
 
 ### Changed
